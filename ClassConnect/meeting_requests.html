@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Manage Meetings – ClassConnect</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #fff8e1;
+      padding: 30px;
+      margin: 0;
+    }
+
+    h1 {
+      color: #e67e22;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .btn-toggle {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      background-color: #f1c40f;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    .btn:hover {
+      background-color: #e67e22;
+    }
+
+    .card {
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      padding: 20px;
+      margin: 15px 0;
+    }
+
+    .card p {
+      margin: 5px 0;
+      font-size: 16px;
+    }
+
+    .section {
+      max-width: 700px;
+      margin: auto;
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Meeting Management</h1>
+
+  <div class="btn-toggle">
+    <button class="btn" onclick="showSection('requests')">Incoming Requests</button>
+    <button class="btn" onclick="showSection('scheduled')">My Meetings</button>
+  </div>
+
+  <!-- Incoming Requests Section -->
+  <div class="section active" id="requests">
+    <div class="card">
+      <p><strong>Student:</strong> Arjun Mehta</p>
+      <p><strong>Agenda:</strong> Clarification on DAA assignment</p>
+      <button class="btn">Accept</button>
+      <button class="btn">Reject</button>
+    </div>
+
+    <div class="card">
+      <p><strong>Student:</strong> Riya Kapoor</p>
+      <p><strong>Agenda:</strong> Request for extra session</p>
+      <button class="btn">Accept</button>
+      <button class="btn">Reject</button>
+    </div>
+
+    <div class="card">
+      <p><strong>Student:</strong> Dev Sharma</p>
+      <p><strong>Agenda:</strong> Review midterm answers</p>
+      <button class="btn">Accept</button>
+      <button class="btn">Reject</button>
+    </div>
+
+    <div class="card">
+      <p><strong>Student:</strong> Mehak Jain</p>
+      <p><strong>Agenda:</strong> Attendance discussion</p>
+      <button class="btn">Accept</button>
+      <button class="btn">Reject</button>
+    </div>
+  </div>
+
+  <!-- Scheduled Meetings Section -->
+  <div class="section" id="scheduled">
+    <div class="card">
+      <p><strong>Student:</strong> Kunal Joshi</p>
+      <p><strong>Time:</strong> 10:00 AM, 17th April</p>
+      <p><strong>Location:</strong> Block A, Room 205</p>
+      <button class="btn">Cancel Meeting</button>
+      <button class="btn">Change Location</button>
+    </div>
+
+    <div class="card">
+      <p><strong>Student:</strong> Sanya Gupta</p>
+      <p><strong>Time:</strong> 12:00 PM, 17th April</p>
+      <p><strong>Location:</strong> Block B, Cabin 3</p>
+      <button class="btn">Cancel Meeting</button>
+      <button class="btn">Change Location</button>
+    </div>
+
+    <div class="card">
+      <p><strong>Student:</strong> Ankit Verma</p>
+      <p><strong>Time:</strong> 2:30 PM, 18th April</p>
+      <p><strong>Location:</strong> Main Building, Lab 1</p>
+      <button class="btn">Cancel Meeting</button>
+      <button class="btn">Change Location</button>
+    </div>
+  </div>
+
+  <script>
+    function showSection(sectionId) {
+      document.querySelectorAll('.section').forEach(sec => {
+        sec.classList.remove('active');
+      });
+      document.getElementById(sectionId).classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
